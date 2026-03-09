@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECI.GOV.IN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+  <div class="nav">
+    <div class="left">
+      <div class="logo">
+        <img src="logo.png" alt="ECI">
+        <span>ELECTION COMMISSION OF INDIA</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="search">
+        <input type="text" placeholder="Search..." id="searchInput">
+        <button onclick="search()">Go</button>
+      </div>
+      <a href="login.html" class="login-button">Login</a>
+      <div class="ind">
+        <a href="https://www.india.gov.in" target="_blank">
+          <img src="gov.svg" class="invert" alt="Government of India">
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="eci-title">
+  Welcome to Election Commission of India
+  <span class="hindi-text">
+    भारत निर्वाचन आयोग में आपका स्वागत है
+  </span>
+  <span class="moving-line"></span>
+</h2>
+
+<div class="register-banner">REGISTER YOURSELF</div>
+
+<!-- ================= MAIN REGISTRATION ================= -->
+<div class="main">
+<div class="registration">
+
+<!-- ========== ROLE BOXES ========== -->
+<div class="role-boxes">
+  <div class="role-box voter-box" onclick="openForm('voterForm')">
+    <h3>Voter</h3><p>Register as voter</p>
+  </div>
+  <div class="role-box candidate-box" onclick="goCandidateLogin()">
+  <h3>Candidate</h3>
+  <p>Enroll as candidate</p>
+</div>
+
+  <div class="role-box admin-box" onclick="openForm('adminForm')">
+    <h3>Admin</h3><p>Login as admin</p>
+  </div>
+</div>
+
+<!-- ================= VOTER FORM ================= -->
+<div class="role-form" id="voterForm" style="display:none;">
+<h3>Voter Registration</h3>
+
+<input id="voterName" placeholder="Full Name">
+<input id="voterAadhaar" placeholder="Aadhaar Number" maxlength="12" oninput="this.value=this.value.replace(/\D/g,'')">
+<input type="date" id="voterDOB">
+<input id="voterAddress" placeholder="Address">
+<input id="voterMobile" placeholder="Mobile Number">
+
+<button onclick="sendOTP()">Send OTP</button>
+<input id="otpInput" placeholder="Enter OTP">
+<button onclick="verifyOTP()">Verify OTP</button>
+<p id="otpStatus">OTP not verified</p>
+
+<!-- ================= FACE UPLOAD ONLY ================= -->
+<p>Upload your face image:</p>
+<input type="file" id="faceUpload" accept="image/*">
+<button onclick="uploadFace()">Upload Face</button>
+<p id="faceStatus">Face not uploaded</p>
+
+<button id="registerBtn" disabled onclick="registerVoter()">Register Voter</button>
+  <p id="voterIDDisplay"></p>
+
+  <button id="proceedVoteBtn" onclick="proceedToVote()">
+  Proceed to Vote
+</button>
+
+</div>
+
+<!-- ================= ADMIN FORM ================= -->
+<div class="role-form" id="adminForm" style="display:none;">
+<h3>Admin Login</h3>
+<input id="adminID" placeholder="Admin ID">
+<input type="password" id="adminPass" placeholder="Password">
+<button onclick="loginAdmin()">Login</button>
+<p id="adminStatus"></p>
+</div>
+
+</div>
+</div>
+
+<!-- ================= SERVICES SECTION ================= -->
+<div class="services-section">
+<h2>Services</h2>
+<div class="services-grid">
+
+<a href="services/electoral.html" class="service-link">
+<div class="service-box">
+<img src="download.png">
+<h3>Download Electoral Roll</h3>
+<p>Download electoral roll PDF.</p>
+</div>
+</a>
+
+<a href="services/track.html" class="service-link">
+<div class="service-box">
+<img src="icons8-track.gif">
+<h3>Track Application Status</h3>
+<p>Track your form status.</p>
+</div>
+</a>
+
+<a href="services/bookblo.html" class="service-link">
+<div class="service-box">
+<img src="icons8-call-center.gif">
+<h3>Book BLO Call</h3>
+<p>Request call with BLO.</p>
+</div>
+</a>
+
+<a href="services/e-epic.html" class="service-link">
+<div class="service-box">
+<img src="icons8-gift.gif">
+<h3>E-EPIC Download</h3>
+<p>Download digital voter card.</p>
+</div>
+</a>
+
+<a href="services/searchname.html" class="service-link">
+<div class="service-box">
+<img src="SEARCH.PNG.gif">
+<h3>Search Your Data</h3>
+<p>Know about your candidate</p>
+</div>
+</a>
+
+</div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<div class="footer">
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h3>About ECI</h3>
+      <p>Election Commission of India ensures free and fair elections.</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="register.html">Voter Registration</a></li>
+        <li><a href="services/electoral.html">Electoral Roll</a></li>
+        <li><a href="services/e-epic.html">Services</a></li>
+        <li><a href="services/track.html">Track Application</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>New Delhi - 110001</p>
+      <p><a href="mailto:info@eci.gov.in">info@eci.gov.in</a></p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/ECI" target="_blank"><img src="icons8-facebook-circled.gif" alt="Facebook"></a>
+        <a href="https://twitter.com/ECI" target="_blank"><img src="icons8-twitter-bird.gif" alt="Twitter"></a>
+        <a href="https://www.linkedin.com/in/yourusername" target="_blank"><img src="icons8-linkedin-logo.gif" alt="linkedin"></a>
+        <a href="https://www.youtube.com/ECIIndia" target="_blank"><img src="icons8-youtube-logo.gif" alt="YouTube"></a>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">© 2026 Election Commission of India</div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+let otp = null;
+let otpVerified = false;
+let faceCaptured = false;
+let alreadyRegistered = false;
+
+const otpStatus = document.getElementById("otpStatus");
+const registerBtn = document.getElementById("registerBtn");
+const proceedVoteBtn = document.getElementById("proceedVoteBtn");
+const voterIDDisplay = document.getElementById("voterIDDisplay");
+
+proceedVoteBtn.disabled = true;
+
+// ================= FORM SWITCH =================
+function openForm(id){
+ document.querySelectorAll('.role-form').forEach(f=>f.style.display="none");
+ document.getElementById(id).style.display="block";
+}
+// ================= CANDIDATE REDIRECT =================
+function goCandidateLogin(){
+   window.location.href = "candidateLogin.html";
+}
+// ================= AGE CALCULATION =================
+function calculateAge(dob){
+  const birth = new Date(dob);
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const m = today.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+  return age;
+}
+
+// ================= OTP =================
+function sendOTP(){
+ otp = Math.floor(100000 + Math.random()*900000);
+ alert("Demo OTP: " + otp);
+ otpStatus.innerText = "OTP sent";
+}
+
+function verifyOTP(){
+ if(document.getElementById("otpInput").value == otp){
+   otpVerified = true;
+   otpStatus.innerText = "OTP verified ✅";
+ } else {
+   alert("❌ Invalid OTP");
+ }
+ checkEnable();
+}
+
+// ================= FACE UPLOAD =================
+function uploadFace(){
+ const file = document.getElementById("faceUpload").files[0];
+ if(!file){ 
+   alert("Select image first"); 
+   return; 
+ }
+ faceCaptured = true;
+ document.getElementById("faceStatus").innerText = "Face uploaded ✅";
+ checkEnable();
+}
+
+// ================= ENABLE BUTTON =================
+function checkEnable(){
+ registerBtn.disabled = !(otpVerified && faceCaptured);
+}
+
+// ================= REGISTER =================
+async function registerVoter() {
+
+  if(!otpVerified){
+    alert("❌ Verify OTP first");
+    return;
+  }
+
+  if(!faceCaptured){
+    alert("❌ Upload face first");
+    return;
+  }
+
+  const name = document.getElementById("voterName").value.trim();
+  const aadhaar = document.getElementById("voterAadhaar").value.trim();
+  const dob = document.getElementById("voterDOB").value;
+  const mobile = document.getElementById("voterMobile").value.trim();
+  const address = document.getElementById("voterAddress").value.trim();
+
+  if(!name || !aadhaar || !dob || !mobile || !address){
+    alert("❌ All fields required");
+    return;
+  }
+
+  if(aadhaar.length !== 12){
+    alert("❌ Aadhaar must be 12 digits");
+    return;
+  }
+
+  if(mobile.length !== 10){
+    alert("❌ Enter valid 10 digit mobile");
+    return;
+  }
+
+  const age = calculateAge(dob);
+  if(age < 18){
+    alert("❌ You must be 18+ to register");
+    return;
+  }
+
+  const faceFile = document.getElementById("faceUpload").files[0];
+
+  const formData = new FormData();
+  formData.append("name", name);
+  formData.append("aadhaarNumber", aadhaar);
+  formData.append("dob", dob);
+  formData.append("mobile", mobile);
+  formData.append("address", address);
+  formData.append("photo", faceFile);
+
+  try {
+    const res = await fetch("http://localhost:5000/api/voter/register", {
+      method: "POST",
+      body: formData
+    });
+
+    const result = await res.json();
+
+    if(!result.success && result.voterId){
+      voterIDDisplay.innerHTML =
+        "⚠️ Already registered<br><b>Voter ID:</b> " + result.voterId;
+
+      alreadyRegistered = true;
+      proceedVoteBtn.disabled = false;
+      return;
+    }
+
+    if(result.success){
+      voterIDDisplay.innerHTML =
+        "✅ Registered Successfully<br><b>Voter ID:</b> " + result.voterId;
+
+      alreadyRegistered = false;
+      proceedVoteBtn.disabled = false;
+      registerBtn.disabled = true; // prevent duplicate
+      return;
+    }
+
+    alert(result.msg || "Registration failed");
+
+  } catch(err){
+    console.error(err);
+    alert("❌ Server not responding");
+  }
+}
+
+window.registerVoter = registerVoter;
+
+// ================= ADMIN LOGIN =================
+async function adminLogin() {
+    const username = document.getElementById("adminUsername").value;
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+        const res = await fetch("http://localhost:5000/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            // Token localStorage me store kar do
+            localStorage.setItem("adminToken", data.token);
+
+            // Redirect to admin dashboard
+            window.location.href = "services/admin.html";
+        } else {
+            alert(data.message);
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Login failed!");
+    }
+}
+
+// ================= PROCEED TO VOTE =================
+function proceedToVote(){
+   window.location.href = "/login";
+}
+</script>
+
+</body>
+</html>

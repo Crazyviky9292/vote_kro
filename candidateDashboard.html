@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Candidate Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{display:flex;background:#F4F7FB;min-height:100vh;transition:0.3s;}
+    .sidebar{width:250px;background:#0B3C5D;color:#fff;padding:20px;min-height:100vh;}
+    .sidebar h2{margin-bottom:20px;}
+    .sidebar ul{list-style:none;}
+    .sidebar ul li{padding:12px;cursor:pointer;border-radius:8px;margin-bottom:10px;transition:0.3s;}
+    .sidebar ul li:hover{background:#FF9933;}
+    .main{flex:1;padding:30px;}
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+    .toggle-btn{padding:8px 15px;cursor:pointer;background:#0B3C5D;color:#fff;border-radius:20px;}
+    .card{background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);padding:20px;border-radius:20px;margin-bottom:20px;box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+    .card h3{margin-bottom:15px;color:#0B3C5D;}
+    .section{display:none;}
+    .active{display:block;}
+    input,textarea,select{width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #ccc;}
+    button{padding:10px 20px;border:none;border-radius:8px;background:#FF9933;color:#fff;cursor:pointer;margin-top:10px;}
+    progress{width:100%;border-radius:8px;height:20px;margin-bottom:5px;}
+    .gallery img, .gallery video{max-width:100px;margin:5px;border-radius:8px;}
+    .supporter-list{max-height:200px;overflow-y:auto;}
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>🗳 Candidate</h2>
+  <ul>
+    <li onclick="showSection('profile')">Profile</li>
+    <li onclick="showSection('manifesto')">Manifesto & Campaign</li>
+    <li onclick="showSection('gallery')">Photo & Video Gallery</li>
+    <li onclick="showSection('supporters')">Supporters / Volunteers</li>
+    <li onclick="showSection('analytics')">Campaign Analytics</li>
+    <li onclick="showSection('notifications')">Notifications</li>
+    <li onclick="showSection('results')">Election Results & Feedback</li>
+    <li onclick="logout()">Logout</li>
+  </ul>
+</div>
+
+<div class="main">
+  <div class="header">
+    <h2>Candidate Dashboard</h2>
+    <div class="toggle-btn" onclick="toggleDark()">Toggle Mode</div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profile" class="section active">
+    <div class="card">
+      <h3>Profile Management</h3>
+      <input id="p_name" placeholder="Full Name">
+      <input id="p_age" placeholder="Age">
+      <input id="p_address" placeholder="Address">
+      <input id="p_constituency" placeholder="Constituency">
+      <input id="p_party" placeholder="Party">
+      <textarea id="p_education" placeholder="Education & Achievements"></textarea>
+      <textarea id="p_vision" placeholder="Vision & Mission"></textarea>
+      <input type="file" id="p_photo">
+      <input type="file" id="p_video">
+      <button onclick="saveProfile()">Save Profile</button>
+    </div>
+  </div>
+
+  <!-- MANIFESTO & CAMPAIGN -->
+  <div id="manifesto" class="section">
+    <div class="card">
+      <h3>Manifesto & Campaign Material</h3>
+      <input type="file" id="manifestoPdf">
+      <input type="text" id="slogan" placeholder="Campaign Slogan">
+      <input type="file" id="partySymbol">
+      <button onclick="saveManifesto()">Upload</button>
+      <div id="manifestoMsg" style="margin-top:10px;color:green;"></div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div id="gallery" class="section">
+    <div class="card">
+      <h3>Photo & Video Gallery</h3>
+      <input type="file" id="galleryFile" multiple>
+      <button onclick="uploadGallery()">Upload</button>
+      <div class="gallery" id="galleryList"></div>
+    </div>
+  </div>
+
+  <!-- SUPPORTERS -->
+  <div id="supporters" class="section">
+    <div class="card">
+      <h3>Supporters / Volunteers</h3>
+      <input id="supporterName" placeholder="Name">
+      <input id="supporterBooth" placeholder="Booth / Area">
+      <button onclick="addSupporter()">Add Supporter</button>
+      <div class="supporter-list" id="supporterList"></div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div id="analytics" class="section">
+    <div class="card">
+      <h3>Campaign Analytics</h3>
+      <canvas id="voteChart"></canvas>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div id="notifications" class="section">
+    <div class="card">
+      <h3>Notifications</h3>
+      <ul id="notifList"></ul>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="section">
+    <div class="card">
+      <h3>Election Results & Feedback</h3>
+      <p>Total Votes: <span id="totalVotes">0</span></p>
+      <p>Vote Share: <span id="voteShare">0%</span></p>
+      <p>Feedback: <span id="feedbackText">No feedback yet.</span></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const candidateId = localStorage.getItem("candidateId");
+if(!candidateId) window.location.href="candidateLogin.html";
+
+function showSection(id){
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+  if(id==="profile") loadProfile();
+  else if(id==="analytics") loadAnalytics();
+  else if(id==="notifications") loadNotifications();
+  else if(id==="results") loadResults();
+}
+
+function toggleDark(){document.body.classList.toggle("dark");}
+function logout(){localStorage.clear();window.location.href="candidateLogin.html";}
+
+// ================= PROFILE =================
+async function loadProfile(){
+  try{
+    const res=await fetch(`http://localhost:5000/api/candidate/update-profile/${candidateId}`);
+    const result=await res.json();
+    if(result.success){
+      const c=result.candidate;
+      p_name.value=c.name||"";
+      p_address.value=c.address||"";
+      p_constituency.value=c.constituency||"";
+      p_party.value=c.party||"";
+      p_vision.value=c.vision||"";
+    }
+  }catch(err){console.error(err);}
+}
+
+async function saveProfile(){
+  const formData = new FormData();
+  formData.append("name", p_name.value);
+  formData.append("address", p_address.value);
+  formData.append("constituency", p_constituency.value);
+  formData.append("party", p_party.value);
+  formData.append("vision", p_vision.value);
+  if(p_photo.files[0]) formData.append("photoFile", p_photo.files[0]);
+  if(p_video.files[0]) formData.append("videoFile", p_video.files[0]);
+
+  const res = await fetch(`http://localhost:5000/api/candidate/update-profile/${candidateId}`,{
+    method:"PUT",
+    body: formData
+  });
+  const result = await res.json();
+  alert(result.success?"Profile updated!":result.msg);
+}
+
+// ================= MANIFESTO =================
+async function saveManifesto(){
+  alert("Manifesto, Slogan & Party Symbol saved (simulate backend)");
+  manifestoMsg.innerText="Saved successfully!";
+}
+
+// ================= GALLERY =================
+async function uploadGallery(){
+  alert("Gallery uploaded (simulate backend)");
+}
+
+// ================= SUPPORTERS =================
+let supporters=[];
+function addSupporter(){
+  const name = supporterName.value.trim();
+  const booth = supporterBooth.value.trim();
+  if(!name||!booth){alert("All fields required"); return;}
+  supporters.push({name,booth});
+  supporterName.value=""; supporterBooth.value="";
+  renderSupporters();
+}
+function renderSupporters(){
+  supporterList.innerHTML="";
+  supporters.forEach(s=>supporterList.innerHTML+=`<p>${s.name} - ${s.booth}</p>`);
+}
+
+// ================= ANALYTICS =================
+function loadAnalytics(){
+  const ctx=document.getElementById("voteChart").getContext("2d");
+  new Chart(ctx,{type:'line',data:{labels:['Week1','Week2','Week3'],datasets:[{label:'Votes',data:[10,30,50],borderColor:'#FF9933',fill:false}]},options:{responsive:true}});
+}
+
+// ================= NOTIFICATIONS =================
+function loadNotifications(){
+  notifList.innerHTML="<li>Voting date: 25 Feb 2026</li><li>Nomination approval pending</li>";
+}
+
+// ================= RESULTS =================
+function loadResults(){
+  totalVotes.innerText="1234";
+  voteShare.innerText="56%";
+  feedbackText.innerText="Good engagement with supporters!";
+}
+
+showSection("profile");
+</script>
+</body>
+</html>

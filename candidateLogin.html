@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Candidate Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#1e3c72,#2a5298);}
+header,footer{background:#111;color:#fff;text-align:center;}
+header{padding:15px;font-size:20px;}
+footer{padding:10px;position:fixed;bottom:0;width:100%;font-size:14px;}
+.container{width:380px;margin:80px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.3);text-align:center;}
+input{width:100%;padding:12px;margin:10px 0;border-radius:6px;border:1px solid #ccc;}
+button{width:100%;padding:12px;background:#2a5298;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:bold;transition:0.3s;}
+button:hover{background:#1e3c72;}
+.error{color:red;font-size:14px;}
+.success{color:green;font-size:14px;}
+</style>
+</head>
+<body>
+
+<header>🗳 Candidate Portal</header>
+
+<div class="container">
+  <h2>Candidate Login</h2>
+
+  <input id="email" type="email" placeholder="Registered Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="loginCandidate()">Login</button>
+
+  <p id="message" class="error"></p>
+</div>
+
+<footer>© 2026 Online Voting System</footer>
+
+<script>
+
+async function loginCandidate() {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const message = document.getElementById("message");
+
+  message.innerText = "";
+
+  if (!email || !password) {
+    message.innerText = "Please enter email and password.";
+    return;
+  }
+
+  try {
+
+    const res = await fetch("http://localhost:5000/api/candidate/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+
+      // Save JWT token
+      localStorage.setItem("candidateToken", data.token);
+
+      message.className = "success";
+      message.innerText = "Login successful! Redirecting...";
+
+      setTimeout(() => {
+        window.location.href = "candidateDashboard.html";
+      }, 1000);
+
+    } else {
+      message.innerText = data.message || "Invalid credentials";
+    }
+
+  } catch (error) {
+    console.error(error);
+    message.innerText = "Server error. Please try again.";
+  }
+}
+
+</script>
+
+</body>
+</html>

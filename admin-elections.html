@@ -1,0 +1,38 @@
+<h2>Elections</h2>
+
+<button onclick="createElection()">Create Election</button>
+
+<table id="electionTable">
+
+<tr>
+<th>Title</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+</table>
+<script>
+    async function loadElections() {
+
+const res = await fetch("/api/admin/elections");
+
+const elections = await res.json();
+
+const table = document.getElementById("electionTable");
+
+elections.forEach(e => {
+
+table.innerHTML += `
+<tr>
+<td>${e.title}</td>
+<td>${e.status}</td>
+<td>
+<button onclick="startElection('${e._id}')">Start</button>
+</td>
+</tr>
+`;
+
+});
+
+}
+</script>

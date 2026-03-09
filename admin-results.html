@@ -1,0 +1,13 @@
+<canvas id="voteChart"></canvas>
+<script>
+    new Chart(ctx, {
+type: "bar",
+data: {
+labels: candidates,
+datasets: [{
+label: "Votes",
+data: votes
+}]
+}
+});
+</script>
